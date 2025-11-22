@@ -1,52 +1,41 @@
 // src/components/Api/useApi.js
-const API_URL = "https://6915287784e8bd126af8d6f6.mockapi.io/user";
 
-// 모든 아이템 조회
-export async function getItems() {
-  const response = await fetch(API_URL);
-  if (!response.ok) {
-    throw new Error("Failed to fetch items");
-  }
-  return response.json();
+export const API_URL = "https://6915287784e8bd126af8d6f6.mockapi.io/user";
+
+// GET: 전체 목록 가져오기
+export async function getUsers() {
+  const res = await fetch(API_URL);
+  if (!res.ok) throw new Error("GET 요청 실패");
+  return res.json();
 }
 
-// 새 아이템 생성
-export async function createItem(data) {
-  const response = await fetch(API_URL, {
+// POST: 새 데이터 추가
+export async function createUser(data) {
+  const res = await fetch(API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (!response.ok) {
-    throw new Error("Failed to create item");
-  }
-  return response.json();
+  if (!res.ok) throw new Error("POST 요청 실패");
+  return res.json();
 }
 
-// 아이템 수정
-export async function updateItem(id, data) {
-  const response = await fetch(`${API_URL}/${id}`, {
+// PUT: 데이터 수정
+export async function updateUser(id, data) {
+  const res = await fetch(`${API_URL}/${id}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  if (!response.ok) {
-    throw new Error("Failed to update item");
-  }
-  return response.json();
+  if (!res.ok) throw new Error("PUT 요청 실패");
+  return res.json();
 }
 
-// 아이템 삭제
-export async function deleteItem(id) {
-  const response = await fetch(`${API_URL}/${id}`, {
+// DELETE: 데이터 삭제
+export async function deleteUser(id) {
+  const res = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
   });
-  if (!response.ok) {
-    throw new Error("Failed to delete item");
-  }
-  return response.json();
+  if (!res.ok) throw new Error("DELETE 요청 실패");
+  return res.json();
 }
